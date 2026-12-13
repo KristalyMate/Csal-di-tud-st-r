@@ -71,7 +71,7 @@ function felulet() {
 
     if (vanCsaladja) {
       $('#sajat-csaladok-lista').innerHTML = '<h3>Családjaid:</h3>' + ki.csaladok.map(cs => `
-        <div class="csalad-sor">
+        <div style="display:flex; justify-content:space-between; align-items:center; background:var(--card); padding:0.5rem 1rem; margin-bottom:0.5rem; border-radius:0.4rem; border:1px solid var(--line);">
           <span><strong>${esc(cs.nev)}</strong>${cs.meghivo_kod ? ` (Meghívókód: <code>${esc(cs.meghivo_kod)}</code>)` : ''} – ${cs.felnott ? 'Felnőtt' : 'Gyerek'}</span>
           <button class="btn fo" onclick="csaladValtas(${cs.csalad_id})">Megnyitás</button>
         </div>
@@ -188,7 +188,7 @@ $('#uj-csalad-urlap').addEventListener('submit', async e => {
 // --- Családtagok modal & Szerepkör váltás (JAVÍTVA) ---
 function tagokModalFrissites() {
   $('#tagok-lista-kontener').innerHTML = TAGOK.map(t => `
-    <div class="tag-sor">
+    <div style="display:flex; justify-content:space-between; align-items:center; padding:0.5rem 0; border-bottom:1px solid var(--line);">
       <div>
         <strong>${esc(t.nev)}</strong> (${esc(t.szerep)}) – <em>${t.felnott ? 'Felnőtt' : 'Gyerek'}</em>
       </div>
@@ -260,7 +260,7 @@ $('#urlap').addEventListener('submit', async e => {
   try {
     await api('uj', {
       csalad_id: aktivCsaladId,
-      cim: $('#f-cim').value, tartalom: $('#f-szoveg').value, kategoria_id: +$('#f-kat').value,
+      cim: $('#f-cim',).value, tartalom: $('#f-szoveg').value, kategoria_id: +$('#f-kat').value,
       cimkek: $('#f-cimkek').value.split(',').map(s => s.trim()).filter(Boolean)
     });
     $('#szerk').close(); await csaladValtas(aktivCsaladId);
@@ -282,3 +282,33 @@ $('#urlap').addEventListener('submit', async e => {
     belepesKell();
   }
 })();
+
+// --- Sötét mód ---
+const body = document.getElementById("body");
+const témaváltó = document.getElementById("darkmode-btn");
+const tárolásiKulcs = "csaladi-tudastar-theme";
+const rendszerMód = window.matchMedia("(prefers-color-scheme: dark)");
+
+function témaAlkalmazása(téma) {
+  const sötét = téma === "dark";
+  body.classList.toggle("darkmode", sötét);
+  témaváltó.textContent = sötét ? "Világos mód" : "Sötét mód";
+  témaváltó.setAttribute("aria-pressed", String(sötét));
+  témaváltó.setAttribute("aria-label", sötét ? "Váltás világos módra" : "Váltás sötét módra");
+  témaváltó.title = sötét ? "Világos mód" : "Sötét mód";
+}
+
+const mentettTéma = localStorage.getItem(tárolásiKulcs);
+témaAlkalmazása(mentettTéma || (rendszerMód.matches ? "dark" : "light"));
+
+témaváltó.addEventListener("click", () => {
+  const újTéma = body.classList.contains("darkmode") ? "light" : "dark";
+  localStorage.setItem(tárolásiKulcs, újTéma);
+  témaAlkalmazása(újTéma);
+});
+
+rendszerMód.addEventListener("change", (esemény) => {
+  if (!localStorage.getItem(tárolásiKulcs)) {
+    témaAlkalmazása(esemény.matches ? "dark" : "light");
+  }
+});

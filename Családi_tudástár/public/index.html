@@ -6,7 +6,7 @@
 <title>Családi tudástár</title>
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body id="body">
 <header class="top">
   <h1>Családi tudástár</h1>
   <div id="csalad-valto-fejlec" hidden>
@@ -16,17 +16,18 @@
   <input id="q" type="search" placeholder="Keresés a bejegyzésekben…" aria-label="Keresés" hidden>
   <button id="uj" class="btn" type="button" hidden>Új bejegyzés</button>
   <button id="tagok-btn" class="btn" type="button" hidden>Családtagok</button>
+  <button id="darkmode-btn" class="btn" type="button">Sötét mód</button>
   <span id="fiok" hidden><span id="ki-nev"></span><button id="kilep" class="btn" type="button">Kilépés</button></span>
 </header>
 
 <!-- Családkezelő / Csatlakozás nézet -->
 <section id="csalad-kezelo" class="csatl" hidden>
-  <h2>Üdv a Családi Tudástárban!</h2>
+  <h1 style="text-align: center;">Üdv a Családi Tudástárban!</h1>
   <p>Válassz egy meglévő családot, csatlakozz újhoz meghívókóddal, vagy hozz létre saját családot.</p>
   
-  <div id="sajat-csaladok-lista" class="csalad-lista"></div>
+  <div id="sajat-csaladok-lista" style="margin-bottom: 1.5rem;"></div>
 
-  <hr class="csalad-elvalaszto">
+  <hr style="border: 0; border-top: 1px solid var(--line); margin: 1.5rem 0;">
 
   <h3>Csatlakozás új családhoz</h3>
   <form id="cs-urlap">
@@ -36,7 +37,7 @@
     <button class="btn fo" type="submit">Csatlakozás a családhoz</button>
   </form>
 
-  <h3 class="csalad-uj-cim">Vagy saját család létrehozása</h3>
+  <h3 style="margin-top: 2rem;">Vagy saját család létrehozása</h3>
   <form id="uj-csalad-urlap">
     <label for="uj-csalad-nev">Család neve</label>
     <input id="uj-csalad-nev" required autocomplete="off" maxlength="80">
@@ -105,7 +106,12 @@
     </div>
   </form>
 </dialog>
-
+<!--Lábrész-->
+<footer><center>
+  <table>
+    <tr><td class="footer">Készítette: Kristály Máté, Fábián Bálint, Dabi Roland</td><td>|</td><td class="footer">Elérhetőség: emailcim@gmail.com</td><td>|</td><td class="footer">Megjelenés: 2026. december 18.</td></tr>
+  </table>
+</center></footer>
 <script src="app.js"></script>
 </body>
 </html>

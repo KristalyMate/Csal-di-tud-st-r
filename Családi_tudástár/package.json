@@ -8,7 +8,7 @@
     "start": "node server.js"
   },
   "keywords": [],
-  "author": "",
+  "author": "Kristály Máté",
   "license": "ISC",
   "private": true,
   "dependencies": {
